@@ -1,3 +1,5 @@
+#!/bin/zsh
+
 TITLE="BROOOOO PRIORITIES!!!"
 
 MESSAGE="ur about to enter the lands between! COME BACK TO THE PRIORITIES!!"

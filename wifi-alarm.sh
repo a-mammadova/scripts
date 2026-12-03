@@ -1,3 +1,5 @@
+#!/bin/zsh
+
 INTERVAL=60
 SOUND="$HOME/Music/too many humans - buckethead.mp3"
 
