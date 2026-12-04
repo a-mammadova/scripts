@@ -1,5 +1,9 @@
 #!/bin/zsh
-PIPE="./sleep_pipe"
+PIPE="./pipe"
+DB="./sleeplog.db"
+
+local entry_date=$date
+
 local bedtime
 local sleep_attempt
 local awakenings
@@ -20,12 +24,17 @@ read "sleepiness?daytime sleepiness (1-10): "
 read "caffeine?did u consume caffeine (y/n): "
 read "naps?did u take any naps? (y/n): "
 
-sqlite3 sleep-log.db < "$PIPE" &
+[[ "$caffeine" == "y" ]] && caffeine=1 || caffeine=0
+[[ "$naps" == "y" ]] && naps=1 || naps=0
+
+sqlite3 "$DB" < "$PIPE" &
 SQLITE_PID=$!
 
-SQL="INSERT INTO sleep_data (bedtime, sleep_attempt, awakenings, fell_asleep, final_wake, out_of_bed, sleepiness, caffeine, naps) 
-VALUES ('$bedtime', '$sleep_attempt', '$awakenings', '$fell_asleep', '$final_wake', '$out_of_bed', '$sleepiness', '$caffeine', '$naps');"
+SQL="INSERT INTO sleeplog (entry_date, bedtime, sleep_attempt, awakenings, 
+fell_asleep, final_wake, out_of_bed, sleepiness, caffeine, naps) 
+VALUES ('$entry_date', '$bedtime', '$sleep_attempt', '$awakenings', 
+'$fell_asleep', '$final_wake', '$out_of_bed', '$sleepiness', '$caffeine', '$naps');"
 
 echo "$SQL" > "$PIPE"
 
-kill "$SQLITE_PID"
+wait "$SQLITE_PID"
