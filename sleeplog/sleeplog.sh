@@ -2,7 +2,7 @@
 PIPE="./pipe"
 DB="./sleeplog.db"
 
-local entry_date=$date
+local entry_date=$(date +%Y-%m-%d)
 
 local bedtime
 local sleep_attempt

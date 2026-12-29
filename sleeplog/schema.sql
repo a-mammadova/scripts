@@ -3,7 +3,7 @@ CREATE TABLE IF NOT EXISTS sleeplog (
     entry_date TEXT NOT NULL UNIQUE,
 
     bedtime TEXT NOT NULL,
-    sleep_attempt INTEGER NOT NULL,
+    sleep_attempt TEXT NOT NULL,
     fell_asleep TEXT NOT NULL,
     final_wake TEXT NOT NULL,
     out_of_bed TEXT NOT NULL,
@@ -13,5 +13,5 @@ CREATE TABLE IF NOT EXISTS sleeplog (
     caffeine INTEGER CHECK (caffeine IN (0, 1)),
     naps INTEGER CHECK (naps IN (0, 1)),
 
-    created_at TEXT DEFAULT CURRENT_TIMESTAMPS 
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP 
 );
