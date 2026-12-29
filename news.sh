@@ -3,10 +3,9 @@ FEED="https://hnrss.org/frontpage"
 curl -s "$FEED" |
     while IFS= read -r line; do
         case "$line" in
-            *"<title>"*)
-                title="${line#*<title>}"
-                title="${title%%</title>*}"
-                [[ "$title" == "Hacker News"* ]] && continue
+            *"<![CDATA["*)
+                title="${line#*<![CDATA[}"
+                title="${title%%]]>*}"
                 printf '\n%s\n' "$title"
                 ;;
             *"<link>"*)
@@ -16,4 +15,5 @@ curl -s "$FEED" |
                 ;;
         esac
     done
+
 
